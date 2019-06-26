@@ -1,0 +1,18 @@
+﻿@model DataAccess.Model.KnihovnaUser
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+}
+
+@if (Model.Role.Identificator == "knihovnik")
+{
+    <li><a href="@Url.Action("Index", "Books")">Librarian: @Model.Surname, @Model.Name</a></li>
+    <li><a href="@Url.Action("Index", "Books")">Management of Books</a></li>
+}
+else if (Model.Role.Identificator == "ctenar")
+{
+    <li><a href="@Url.Action("Index", "Books")">Reader: @Model.Surname, @Model.Name</a></li>
+    <li><a href="@Url.Action("Index", "Books")">My Books</a></li>
+}
+
+<li><a href="@Url.Action("Logout", "Login")">Logout</a></li>

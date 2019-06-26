@@ -1,0 +1,119 @@
+﻿@using DataAccess.Model
+@model IList<Book>
+
+@{
+    ViewBag.Title = "Index";
+ }
+
+@if (TempData["message-success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade in" role="alert">
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">x</span></button>
+        @TempData["message-success"]
+    </div>
+}
+
+<h2>List of requests for books from SFTP</h2>
+
+<div class="clearfix"></div>
+
+<div class="panel">
+    <div class="panel-body">
+        @using (Html.BeginForm("Search", "Books"))
+        {
+            <input type="text" class="form-control" placeholder="Search publication in SFTP" name="phrase" />
+            <input list="searchid" name="searchtype">
+            <datalist id="searchid">
+                <option value="Name of publication">
+                <option value="Year of publication">
+                <option value="Author">
+            </datalist>
+            <input list="categoryid" name="categorytype">
+            <datalist id="categoryid">
+                <option value="Article">
+                <option value="Book">
+                <option value="Book Section">
+                <option value="Journal">
+                <option value="Proceeding">
+                <option value="Report">
+                <option value="Review">
+                <option value="Thesis">
+            </datalist>
+            <input type="submit" class="btn btn-default" value="Hledat" />
+        }
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-body">
+        @if (ViewBag.Categories != null)
+        {
+            foreach (BookCategory bc in ViewBag.Categories)
+            {
+                <a href="@Url.Action("Category", "Books", new{id=bc.Id})">@bc.Name</a>
+            }
+        }
+    </div>
+</div>
+
+<a href="@Url.Action("Index", "Users")" class="btn btn-default pull-right">Users of Library</a>
+<table class="table table-bordered table-hover">
+    <thead>
+    <tr>
+        <th>Print</th>
+        <th>Name, Author, Published Year</th>
+        <th>User, Request, Approval</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (Book b in Model)
+    {
+        <tr @{ var zbval = "";} @if (b.RequestApproved == 1) { zbval = "table-zbynek-greenrow"; } else { zbval = "table-zbynek-sandybrown"; } class=@zbval>
+            <td>
+                @if (!string.IsNullOrEmpty(b.ImageName))
+                {
+                    <img src="@Url.Content("~/uploads/book/" + b.ImageName)">
+                }
+            </td>
+            <td>
+                <p>
+                    @Html.ActionLink(b.Name, "Detail", "Books", new { id = b.Id, zobrazPopis = true }, new { title = b.Name })
+                </p>
+                <p>Author: @b.Author</p>
+                <p>Published Year: @b.PublishedYear</p>
+            </td>
+            <td>
+                @if (ViewBag.UsersLibrary != null)
+                {
+                    foreach (KnihovnaUser user in ViewBag.UsersLibrary)
+                    {
+                        if (b.UserId == user.Id)
+                        {
+                            <p>User: @user.Name, @user.Surname</p>
+                        }
+                    }
+                }
+                <p>Request created: @b.TimeRequest</p>
+                <p>Approved: @b.RequestApproved, @b.TimeApproval</p>
+            </td>
+            <td>
+                <p>@Html.ActionLink("Edit", "Edit", "Books", new { id = b.Id }, null)</p>
+                <p>@Html.ActionLink("Delete", "Delete", "Books", new { id = b.Id }, new { onclick = "return confirm('Přejete si opravdu smazat knihu " + b.Name + "');" })</p>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@if (ViewBag.Pages != null)
+{
+    <ul class="pagination">
+
+        @for (int i = 1; i <= ViewBag.Pages; i++)
+        {
+            <li class="@(ViewBag.CurrentPage == i ? "active" : "")"><a href="@Url.Action("Index", "Books", new {page=i})">@i</a></li>
+        }
+
+    </ul>
+}

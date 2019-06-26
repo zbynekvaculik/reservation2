@@ -1,0 +1,63 @@
+﻿@using DataAccess.Model
+@model IList<KnihovnaUser>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Users of Library System</h2>
+
+<div class="panel">
+    <div class="panel-body">
+        @using (Html.BeginForm("Search", "Users"))
+        {
+            <input type="text" class="form-control" placeholder="Search Users" name="phrase" />
+            <input list="searchuser" name="searchtype">
+            <datalist id="searchuser">
+                <option value="Knihovnik">
+                <option value="Ctenar">
+            </datalist>
+            <input type="submit" class="btn btn-default" value="View" />
+        }
+
+    </div>
+</div>
+
+<a href="@Url.Action("CreateUser", "Users")" class="btn btn-default pull-right">Create User</a>
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Surname</th>
+            <th>Role</th>
+            <th>Email</th>
+            <th>LastConnection</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (KnihovnaUser b in Model)
+        {
+            <tr>
+                <td>
+                    @b.Name
+                </td>
+                <td>
+                    @b.Surname
+                </td>
+                <td>
+                    @b.Role.Identificator
+                </td>
+                <td>
+                    @b.Email
+                </td>
+                <td>
+                    @b.LastConnection
+                </td>
+                <td>
+                    <p>@Html.ActionLink("Edit", "EditUser", "Users", new { id = b.Id }, null)</p>
+                </td>
+           </tr>
+        }
+    </tbody>
+</table>

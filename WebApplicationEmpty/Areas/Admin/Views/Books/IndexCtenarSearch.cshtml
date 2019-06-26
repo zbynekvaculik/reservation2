@@ -1,0 +1,82 @@
+﻿@using DataAccess.Model
+@model IList<Book>
+
+@{
+    ViewBag.Title = "IndexCtenarSearch";
+}
+
+<h2>Filtered files from SFTP</h2>
+
+<div class="clearfix"></div>
+
+<div class="panel">
+    <div class="panel-body">
+        @using (Html.BeginForm("Search", "Books"))
+        {
+            <input type="text" class="form-control" placeholder="Search document in SFTP" name="phrase" />
+            <input list="searchid" name="searchtype">
+            <datalist id="searchid">
+                <option value="Name of publication">
+                <option value="Year of publication">
+                <option value="Author">
+            </datalist>
+            <input list="categoryid" name="categorytype">
+            <datalist id="categoryid">
+                <option value="Article">
+                <option value="Book">
+                <option value="Book Section">
+                <option value="Journal">
+                <option value="Proceeding">
+                <option value="Report">
+                <option value="Review">
+                <option value="Thesis">
+            </datalist>
+            <input type="submit" class="btn btn-default" value="Hledat" />
+        }
+    </div>
+</div>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Image</th>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Author</th>
+            <th>Year</th>
+    </thead>
+    <tbody>
+        @foreach (Book b in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(b.ImageName))
+                    {
+                        <img src="@Url.Content("~/uploads/book/" + b.ImageName)" />
+                    }
+                </td>
+                <td>@b.Id</td>
+                <td>@Html.ActionLink(b.Name, "DetailCtenarSearch", "Books",
+                 new { id = b.Id, name = b.Name, categoryName = b.Category.Name, author = b.Author, year = b.PublishedYear, zobrazPopis = true },
+                    new { title = b.Name })</td>
+                <td>@b.Category.Name</td>
+                <td>@b.Author</td>
+                <td>@b.PublishedYear</td>
+            </tr>
+        }
+    </tbody>
+
+</table>
+
+@if (ViewBag.Pages != null)
+{
+    <ul class="pagination">
+
+        @for (int i = 1; i <= ViewBag.Pages; i++)
+        {
+            <li class="@(ViewBag.CurrentPage == i ? "active" : "")"><a href="@Url.Action("Index", "Books", new {page=i})">@i</a></li>
+        }
+
+    </ul>
+}

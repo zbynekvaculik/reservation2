@@ -1,0 +1,73 @@
+﻿@model DataAccess.Model.Book
+@{
+    ViewBag.Title = "Edit";
+}
+
+<h2>@Model.Name - editace</h2>
+
+@Html.ValidationSummary()
+
+@using (Html.BeginForm("Update", "Books", FormMethod.Post, new { @class = "form-horizontal", enctype = "multipart/form-data" }))
+{
+    <div class="form-group">
+        <label class="col-sm-2 control-label">Id knihy</label>
+        <div class="col-sm-10" contenteditable="false">
+            @Html.TextBoxFor(x => x.Id, new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="form-group">
+            <label class="col-sm-2 control-label">Nazev knihy</label>
+            <div class="col-sm-10">
+                @Html.TextBoxFor(x => x.Name, new { @class = "form-control" })
+                @Html.ValidationMessageFor(x => x.Name)
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-2 control-label">Autor</label>
+            <div class="col-sm-10">
+                @Html.TextBoxFor(x => x.Author, new { @class = "form-control" })
+                @Html.ValidationMessageFor(x => x.Author)
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-2 control-label">Rok vydani</label>
+            <div class="col-sm-10">
+                @Html.TextBoxFor(x => x.PublishedYear, new { @class = "form-control" })
+                @Html.ValidationMessageFor(x => x.PublishedYear)
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-2 control-label">Popis</label>
+            <div class="col-sm-10">
+                @Html.TextAreaFor(x => x.Description, new { @class = "form-control formatedtext" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="col-sm-2 control-label">Kategorie</label>
+            <div class="col-sm-10">
+                @Html.DropDownList("categoryId", new SelectList(ViewBag.Categories, "Id", "Name", Model.Category.Id), new { @class = "form-control" })
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <label class="col-sm-2 control-label">Obrazek</label>
+            <div class="col-sm-10">
+                <input type="file" name="picture" />
+                @if (!string.IsNullOrEmpty(@Model.ImageName))
+            {
+                    <img src="@Url.Content("~/uploads/book/" + Model.ImageName)" />
+            }
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-10">
+                <button type="submit" class="btn btn-default">Upravit knihu</button>
+            </div>
+        </div>
+        }
+
+        <script src="//cdn.tinymce.com/4/tinymce.min.js"></script>
+        <script>tinymce.init({ selector: '.formatedtext' });</script>

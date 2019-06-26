@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" auto-import="true" assembly="DataAccess" namespace="DataAccess.Model">
+  <class name="KnihovnaUser" table="knihovna_user" lazy="false">
+    <id name="Id" column="user_id" type="int">
+      <generator class="identity" />
+    </id>
+    <property name="Name" column="name"/>
+    <property name="Surname" column="surname"/>
+    <property name="Login" column="login"/>
+    <property name="Password" column="password"/>
+    <many-to-one name="Role" column="role_id" foreign-key="role_id"/>
+    <property name="SshHostKeyFingerprint" column="sshHostKeyFingerprint"/>
+    <property name="Email" column="email"/>
+    <property name="LastConnection" column="lastConnection"/>
+  </class>
+</hibernate-mapping>

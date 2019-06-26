@@ -1,0 +1,19 @@
+﻿.table {
+    background-color: sandybrown;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.table > thead > tr > th {
+    background-color: sandybrown;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.table-zbynek-greenrow {
+    background-color: #4CAF50;
+}
+.table-zbynek-sandybrown {
+    background-color: sandybrown;
+}
+
+
+h1, .h1, h2, .h2, h3, .h3, h4, .h4 {
+    color: lightsalmon;
+}

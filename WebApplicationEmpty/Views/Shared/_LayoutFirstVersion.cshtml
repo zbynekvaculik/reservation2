@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>Muj web</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="@Url.Content("~/Content/bootstrap.min.css")" rel="stylesheet">
+    <link href="@Url.Content("~/Content/bootstrap-theme.min.css")" rel="stylesheet">
+    <link href="@Url.Content("~/Content/blog.css")" rel="stylesheet">
+    <link href="@Url.Content("~/Content/zbynek.css")" rel="stylesheet">
+    
+</head>
+
+<body>
+
+    <div class="blog-masthead">
+        <div class="container">
+            <nav class="blog-nav">
+                <a class="blog-nav-item active" href="@Url.Action("Index", "Home")">Home</a>
+                <a class="blog-nav-item" href="@Url.Action("Index", "Books")">Vypis knih</a>
+                <a class="blog-nav-item" href="@Url.Action("Index", "Login", new {area = "Admin"})">Vstup do systemu</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-sm-3 blog-sidebar">
+                <div class="sidebar-module sidebar-module-inset">
+                    <h4>Pravěká archeologie Předního východu ÚAM</h4>
+                    <p><em>Digitální knihovna</em> a rezervační systém publikací ÚAM</p>
+                </div>
+                <div class="sidebar-module">
+                    <h4>Informace knihovny</h4>
+                    <ol class="list-unstyled">
+                        <li><a href="#">Výzkum</a></li>
+                        <li><a href="#">Publikace</a></li>
+                        <li><a href="#">Sýrie</a></li>
+                        <li><a href="#">Izrael</a></li>
+                        <li><a href="#">Historie ústavu</a></li>
+                        <li><a href="#">Výuka</a></li>
+                        <li><a href="#">O nás</a></li>
+                    </ol>
+                </div>
+                <div class="sidebar-module">
+
+                    @RenderSection("SideBar", false)
+
+                </div>
+            </div><!-- /.blog-sidebar -->
+            <div class="col-sm-8 blog-main">
+                @if (TempData["message-success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade in" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">x</span></button>
+                        @TempData["message-success"]
+                    </div>
+                }
+                @RenderBody()
+            </div><!-- /.blog-main -->
+
+        </div><!-- /.row -->
+
+    </div><!-- /.container -->
+
+    <footer class="blog-footer">
+        <p>
+            <a href="#">Back to top</a>
+        </p>
+    </footer>
+
+
+    <!-- Bootstrap core JavaScript
+    ================================================== -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script>window.jQuery || document.write('<script src="../../assets/js/vendor/jquery.min.js"><\/script>')</script>
+    <script src="@Url.Content("~/Scripts/bootstrap.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/jquery.validate.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")"></script>
+</body>
+</html>

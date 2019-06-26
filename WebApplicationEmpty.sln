@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.40629.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MVC_Knihovna", "WebApplicationEmpty\MVC_Knihovna.csproj", "{BB25B3CB-3107-499A-AD83-9455038BDD78}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccess", "DataAccess\DataAccess.csproj", "{87881D21-7E63-455C-B171-869ACFF0A11C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SFTPConnection", "SFTPConnection\SFTPConnection.csproj", "{9C83F88A-A875-4F1B-83A1-E9BD41C7A544}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BB25B3CB-3107-499A-AD83-9455038BDD78}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BB25B3CB-3107-499A-AD83-9455038BDD78}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BB25B3CB-3107-499A-AD83-9455038BDD78}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BB25B3CB-3107-499A-AD83-9455038BDD78}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BB25B3CB-3107-499A-AD83-9455038BDD78}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{87881D21-7E63-455C-B171-869ACFF0A11C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{87881D21-7E63-455C-B171-869ACFF0A11C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{87881D21-7E63-455C-B171-869ACFF0A11C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{87881D21-7E63-455C-B171-869ACFF0A11C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{87881D21-7E63-455C-B171-869ACFF0A11C}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{9C83F88A-A875-4F1B-83A1-E9BD41C7A544}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C83F88A-A875-4F1B-83A1-E9BD41C7A544}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9C83F88A-A875-4F1B-83A1-E9BD41C7A544}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9C83F88A-A875-4F1B-83A1-E9BD41C7A544}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9C83F88A-A875-4F1B-83A1-E9BD41C7A544}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

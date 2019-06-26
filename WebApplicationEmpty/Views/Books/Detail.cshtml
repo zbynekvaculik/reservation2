@@ -1,0 +1,19 @@
+﻿@model DataAccess.Model.Book
+@{
+    ViewBag.Title = "Detail";
+}
+
+<h2>Detail knihy:</h2>
+<p>@Model.Name</p>
+<p>Autor: @Model.Author</p>
+<p>Rok vydani: @Model.PublishedYear</p>
+
+@Html.Raw(Model.Description)
+
+@section SideBar
+{
+    @if (ViewBag.ZobrazPopis)
+    {
+        <p>Chcete slevu 10% na knihu @Model.Name ?</p>
+    }
+}

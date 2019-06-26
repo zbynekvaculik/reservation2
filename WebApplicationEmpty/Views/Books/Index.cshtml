@@ -1,0 +1,65 @@
+﻿@using DataAccess.Model;
+@model IList<Book>
+
+@{
+    ViewBag.Title = "Index";
+
+}
+
+<h1>Rezervované publikace čtenáři</h1>
+<!--
+ <table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Image</th>
+            <th>Id</th>
+            <th>Nazev knihy</th>
+            <th>Autor</th>
+            <th>Rok vydani</th>
+        </tr>
+    </thead>
+    <tbody>
+        @@foreach (Book b in Model)
+        {
+            <tr>
+                <td>
+                    @@if (!string.IsNullOrEmpty(b.ImageName))
+                    {
+                        <img src="@@Url.Content("~/uploads/book/" + b.ImageName)" />
+                    }
+                </td>
+                <td><a href="@@Url.Action("Detail", "Books", new {id = b.Id})">@@b.Id</a></td>
+                <td>@@Html.ActionLink(b.Name, "Detail", "Books", new { id = b.Id, zobrazPopis = true }, new { title = b.Name })</td>
+                <td>@@b.Author</td>
+                <td>@@b.PublishedYear</td>
+            </tr>
+        }
+     </tbody>
+ </table>
+    -->
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Print</th>
+            <th>Name, Author, Published Year</th>
+        </tr>
+    <tbody>
+        @foreach (Book b in Model)
+        {
+            <tr @{ var zbval = "";} @if (b.RequestApproved == 1) { zbval = "table-zbynek-greenrow"; } else { zbval = "table-zbynek-sandybrown"; } class=@zbval>
+                <td>
+                    @if (!string.IsNullOrEmpty(b.ImageName))
+                    {
+                        <img src="@Url.Content("~/uploads/book/" + b.ImageName)" />
+                    }
+                </td>
+                <td>
+                    <p>Name: @Html.ActionLink(b.Name, "Detail", "Books", new { id = b.Id, zobrazPopis = true }, new { title = b.Name })</p>
+                    <p>Author: @b.Author</p>
+                    <p>Published Year: @b.PublishedYear</p>
+                </td>
+            </tr>
+        }
+    </tbody>
+    </thead>
+</table>

@@ -1,0 +1,26 @@
+﻿@model DataAccess.Model.Book
+@{
+    ViewBag.Title = "Detail";
+}
+
+<h2>Detail of book:</h2>
+<p>@Model.Name</p>
+<p>Author: @Model.Author</p>
+<p>Year of publication: @Model.PublishedYear</p>
+
+@Html.Raw(Model.Description)
+
+@section AdminSectionBar
+{
+    @if (ViewBag.ZobrazPopis)
+    {
+        <p>Description of book: @Model.Description</p>
+    }
+}
+
+@if (Model.RequestApproved > 0)
+{
+    <p><b>You can obtain this selected file. It is permitted for you.</b></p>
+    <a href="@Url.Action("DownloadBook", "Books", new {strFile = Model.Name})" class="btn btn-default pull-right">>Librarian of Near East<</a>
+}
+

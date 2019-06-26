@@ -1,0 +1,21 @@
+﻿@{
+    ViewBag.Title = "DetailSFTP";
+}
+
+<h2>Detail of book from SFTP</h2>
+<p>@ViewBag.Name</p>
+<p>Author: @ViewBag.Author</p>
+<p>Year of publication: @ViewBag.PublishedYear</p>
+<p>Category: @ViewBag.CategoryName </p>
+<p>
+    <a href="@Url.Action("AddBook", "Books", new { name = ViewBag.Name, categoryName = ViewBag.CategoryName, author = ViewBag.Author,
+            year = ViewBag.PublishedYear, zobrazPopis = true })" class="btn btn-default pull-right">Insert into database of requests</a>
+</p>
+
+@section AdminSectionBar
+{
+    @if (ViewBag.ZobrazPopis)
+    {
+        <p>Komentářový popis pro knihu z SFTP: @ViewBag.Name</p>
+    }
+}
