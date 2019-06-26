@@ -75,23 +75,6 @@ namespace SFTPConnection
                 Console.WriteLine("Error: {0}", e);
                 return arrList;
             }
-            /*
-            // --- varianta SharpSSH ---
-             //ArrayList arrList = new ArrayList();
-            string[] arrList;
-             hostName = "kosopad.phil.muni.cz";
-             userName = "vaculik";
-             password = "slu*lumuci";
-             port = 22;
-             Sftp sftp = new Sftp(hostName, userName, password);
-             sftp.Connect();
-             //sftp.Put(putFilePath, toDir);
-             //sftp.Get("//");
-             arrList = sftp.GetFileList("//data//PANE2//LIBRARY//Source//Sona");
-             sftp.Close();
-             //return arrList;
-             return 0;
-             */
         }
     }
 }
